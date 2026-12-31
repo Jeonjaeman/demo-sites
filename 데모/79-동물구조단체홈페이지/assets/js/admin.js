@@ -168,7 +168,7 @@
 
   /* ───────── 뷰: 개체 편집 위자드 ───────── */
   function newDraft() {
-    return { id: '', name: '', en: '', species: 'dog', breed: '', sex: 'M', birth: '', weight: '', neutered: false, vaccinated: false, tested: '', rescueDate: today(), rescuePlace: '', project: '', center: '용인 보호센터',
+    return { id: '', name: '', en: '', species: 'dog', breed: '', sex: 'M', birth: '', weight: '', neutered: false, vaccinated: false, tested: '', rescueDate: today(), rescuePlace: '', project: '', center: '홈워드 보호센터',
       care: 'live', adopt: 'open', pub: 'draft', foster: 'none', with: { kids: 'unknown', dogs: 'unknown', cats: 'unknown' }, tags: [], caution: '', health: '', story: '', photos: [], video: '', history: [] };
   }
   function openEditor(id) {
@@ -427,8 +427,8 @@
       ${M.types.map(t => `<tr><td class="name">${t.type}</td><td class="num">${fmtNum(t.count)}</td><td>${t.method}</td><td><div style="font-size:12px;color:var(--a-ink-3);margin-bottom:4px">${M.stages[t.stage]} (${t.stage + 1}/5)</div><div class="progress ${t.stage >= 2 ? 'ok' : ''}"><i data-w="${Math.round((t.stage + 1) / 5 * 100)}"></i></div></td><td class="num ${t.matched === t.count ? '' : ''}" style="color:${t.matched === t.count ? 'var(--a-ok)' : 'var(--a-warn)'};font-weight:700">${fmtNum(t.matched)}/${fmtNum(t.count)}</td><td class="muted">${esc(t.note)}</td></tr>`).join('')}
     </tbody></table></div></div>
     <div class="grid g2"><div class="card"><h2>301 리디렉션 맵 <small>옛 주소 → 새 주소</small></h2><div class="tbl-wrap"><table class="tbl"><thead><tr><th>옛 주소 (카페24)</th><th>새 주소</th><th class="num">적중</th></tr></thead><tbody>${R.map(r => `<tr><td class="mono">${esc(r.from)}</td><td class="mono">${esc(r.to)}</td><td class="num">${fmtNum(r.hits)}</td></tr>`).join('')}</tbody></table></div><p style="font-size:13px;color:var(--a-ink-3);margin-top:10px">검색 결과·SNS에 퍼진 옛 링크가 끊기지 않게 서버에서 301로 보냅니다. 개체 상세는 번호 → 이름 주소로.</p></div>
-      <div class="card"><h2>리디렉션 테스트</h2><div class="redir-test"><div class="fld"><label>옛 주소를 넣어 보세요</label><input id="redir-in" value="/default/adopt/dogs.php" class="mono"></div><button class="abtn" data-a="redir-test">테스트</button></div><div class="redir-result" id="redir-out">결과가 여기에 표시돼요</div><div class="chips" style="margin-top:10px">${R.slice(0, 3).map(r => `<button class="chip" data-a="redir-fill" data-v="${esc(r.from)}">${esc(r.from)}</button>`).join('')}<button class="chip" data-a="redir-fill" data-v="/base/?com_board_basic=read_form&com_board_idx=766&com_board_id=11">상세 (쿼리스트링형)</button><button class="chip" data-a="redir-fill" data-v="/base/?com_board_id=11&com_board_basic=read_form&com_board_idx=766&&com_board_search_code=&com_board_search_value1=&com_board_page=3">순서 바뀜 + 검색 꼬리</button><button class="chip" data-a="redir-fill" data-v="/base/?com_board_basic=read_form&com_board_idx=439&com_board_id=18">후기 상세</button><button class="chip" data-a="redir-fill" data-v="/base_1/adopt.php">영문 구 페이지</button><button class="chip" data-a="redir-fill" data-v="/default/old/unknown.php">없는 주소</button></div>
-      <div class="alert alert-info" style="margin-top:12px;font-size:13px">카페24 커스텀 사이트의 상세 주소는 <span class="mono">?com_board_id=11&amp;com_board_idx=766</span>처럼 쿼리스트링형이라 일반 리디렉션 표로는 301이 안 됩니다. 요청을 정규화해 게시판 번호·글 번호로 매핑하고, 개체는 번호 → 이름 주소로 보냅니다.</div></div></div>`;
+      <div class="card"><h2>리디렉션 테스트</h2><div class="redir-test"><div class="fld"><label>옛 주소를 넣어 보세요</label><input id="redir-in" value="/old/animals.html" class="mono"></div><button class="abtn" data-a="redir-test">테스트</button></div><div class="redir-result" id="redir-out">결과가 여기에 표시돼요</div><div class="chips" style="margin-top:10px">${R.slice(0, 3).map(r => `<button class="chip" data-a="redir-fill" data-v="${esc(r.from)}">${esc(r.from)}</button>`).join('')}<button class="chip" data-a="redir-fill" data-v="/old/?board_basic=read_form&board_idx=101&board_id=1">상세 (쿼리스트링형)</button><button class="chip" data-a="redir-fill" data-v="/old/?board_id=1&board_basic=read_form&board_idx=101&&board_search_code=&board_search_value1=&board_page=3">순서 바뀜 + 검색 꼬리</button><button class="chip" data-a="redir-fill" data-v="/old/?board_basic=read_form&board_idx=201&board_id=2">후기 상세</button><button class="chip" data-a="redir-fill" data-v="/old-en/adopt.php">영문 구 페이지</button><button class="chip" data-a="redir-fill" data-v="/old/unknown.html">없는 주소</button></div>
+      <div class="alert alert-info" style="margin-top:12px;font-size:13px">카페24 커스텀 사이트의 상세 주소는 <span class="mono">?board_id=1&amp;board_idx=101</span>처럼 쿼리스트링형이라 일반 리디렉션 표로는 301이 안 됩니다. 요청을 정규화해 게시판 번호·글 번호로 매핑하고, 개체는 번호 → 이름 주소로 보냅니다.</div></div></div>`;
   }
 
   /* ───────── 뷰: 영문 변환·용어집 ───────── */
@@ -456,7 +456,7 @@
   /* ───────── 뷰: 보안·비공개 ───────── */
   function security() {
     const s = store.settings(); const hidden = store.animals().filter(a => a.pub !== 'public' || a.care === 'passed');
-    const logins = [['2026-10-11 09:12', '운영진 A', '성공', '서울'], ['2026-10-10 22:40', '운영진 B', '성공', '용인'], ['2026-10-10 03:17', '알 수 없음', '차단 (5회 실패)', '해외'], ['2026-10-09 18:05', '운영진 C', '성공', '용인']];
+    const logins = [['2026-10-11 09:12', '운영진 A', '성공', '서울'], ['2026-10-10 22:40', '운영진 B', '성공', '샘플시'], ['2026-10-10 03:17', '알 수 없음', '차단 (5회 실패)', '해외'], ['2026-10-09 18:05', '운영진 C', '성공', '샘플시']];
     return `<div class="ph"><div><h1>보안·비공개</h1><p>비공개 글은 "링크를 숨기는" 게 아니라 <b>서버가 응답하지 않는</b> 방식으로 막습니다.</p></div></div>
     <div class="grid g2"><div class="card"><h2>비공개 글 직접 열어 보기 <small>카페24에서 뚫렸던 지점</small></h2><p style="font-size:14px;color:var(--a-ink-2);margin-bottom:12px">아래 주소는 숨김·임시저장·사망 처리된 콘텐츠예요. 링크를 알아도 공개 사이트에서는 열리지 않습니다.</p>
       <div class="stack">${hidden.map(a => `<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;border:1px solid var(--a-line);border-radius:10px;padding:10px 12px"><div><b>${esc(a.name)}</b> <span class="muted" style="font-size:13px">${a.care === 'passed' ? '사망' : D.LABELS.pub[a.pub]}</span><div class="mono" style="font-size:12px;color:var(--a-ink-3)">animal.html?id=${a.id}</div></div><a class="abtn abtn-ghost abtn-sm" href="animal.html?id=${a.id}" target="_blank" rel="noopener">직접 URL로 열기 ↗</a></div>`).join('')}
@@ -527,17 +527,17 @@
     'toast': t => toast(t.dataset.msg)
   };
   /* 구 주소 확인기 — 경로형은 표로, 상세(쿼리스트링형)는 board_id·idx를 추출해 정규화한 뒤 매핑.
-     파라미터 순서가 바뀌거나 검색 꼬리(&com_board_search_code=…)가 붙어도 같은 결과가 나와야 한다. */
+     파라미터 순서가 바뀌거나 검색 꼬리(&board_search_code=…)가 붙어도 같은 결과가 나와야 한다. */
   function redirTest() {
     const raw = ($('#redir-in').value || '').trim(); const R = store.redirects(); const out = $('#redir-out');
     let u; try { u = new URL(raw, 'https://old.example'); } catch (e) { out.innerHTML = '<span class="no">주소 형식이 아니에요</span>'; return; }
     const path = u.pathname, q = u.searchParams;
-    const bid = q.get('com_board_id'), idx = q.get('com_board_idx');
+    const bid = q.get('board_id'), idx = q.get('board_idx');
     const tails = [...q.keys()].filter(k => /search|page|sort|sfl|stx/.test(k));
     const line = (code, from, to, note) => `<span class="${code === 301 ? 'ok' : 'no'}">${code === 301 ? '301 Moved Permanently' : code === 410 ? '410 Gone → 카테고리 안내' : '404 Not Found → 안내 페이지'}</span><br>${esc(from)}<br>${to ? `→ <b>${esc(to)}</b><br>` : ''}<span style="opacity:.7">${note}</span>`;
     if (bid && idx) {
       const b = D.BOARDS[bid];
-      const norm = `${path}?com_board_id=${bid}&com_board_idx=${idx}`;
+      const norm = `${path}?board_id=${bid}&board_idx=${idx}`;
       if (!b) { out.innerHTML = line(410, raw, '', `정규화: ${esc(norm)} — 게시판 ${esc(bid)}번은 매핑에 없어요. 로그에 남겨 매핑표를 보완합니다.`); return; }
       const slug = b.idx[idx]; const to = slug ? b.to.replace('{slug}', slug) : b.to.replace('{idx}', idx).replace('{slug}', idx);
       out.innerHTML = line(301, raw, to, `정규화: ${esc(norm)} (${esc(b.name)})${tails.length ? ` · 검색 꼬리 ${tails.length}개 무시` : ''}${slug ? ' · 번호 → 이름 주소' : ''}<br>파라미터 순서를 바꾸거나 검색 꼬리가 붙어도 같은 결과입니다.`);

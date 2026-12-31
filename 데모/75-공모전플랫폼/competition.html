@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%277%27 fill=%27%23100f0d%27/%3E%3Ctext x=%2716%27 y=%2722%27 font-family=%27Georgia%27 font-size=%2714%27 font-weight=%27700%27 fill=%27%23c59d3d%27 text-anchor=%27middle%27%3EG%3C/text%3E%3C/svg%3E">
-<title>Competition — GYCA (데모)</title>
+<title>Competition — SYAP (데모)</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -15,12 +15,12 @@
 <a class="skip-nav" href="#main">Skip to content</a>
 <header class="header">
   <div class="header-in">
-    <a class="logo" href="index.html" aria-label="GYCA home"><span class="logo-mark" aria-hidden="true">G</span><span class="logo-txt"><strong>GYCA</strong><span>Global Youth Creative Awards</span></span></a>
+    <a class="logo" href="index.html" aria-label="SYAP home"><span class="logo-mark" aria-hidden="true">S</span><span class="logo-txt"><strong>SYAP</strong><span>Saerom Youth Art Prize</span></span></a>
     <nav class="gnb" aria-label="Main menu">
       <a href="competitions.html" data-en="Competitions" data-ko="공모전">Competitions</a>
       <a href="exhibitions.html" data-en="Exhibitions" data-ko="전시·공연">Exhibitions</a>
       <a href="winners.html" data-en="Winners" data-ko="수상작">Winners</a>
-      <a href="about.html" data-en="About" data-ko="GYCA 소개">About</a>
+      <a href="about.html" data-en="About" data-ko="SYAP 소개">About</a>
       <a href="notice.html" data-en="Notice" data-ko="공지사항">Notice</a>
     </nav>
     <div class="lang" role="group" aria-label="Language"><button type="button" data-lang="en" aria-pressed="true">EN</button><button type="button" data-lang="ko" aria-pressed="false">KO</button></div>
@@ -29,7 +29,7 @@
   </div>
 </header>
 <div class="drawer" aria-label="Mobile menu"><div class="drawer-bg"></div><nav class="drawer-panel"><button class="drawer-close" type="button" aria-label="Close menu">×</button>
-  <a href="competitions.html">Competitions · 공모전</a><a href="exhibitions.html">Exhibitions · 전시·공연</a><a href="winners.html">Winners · 수상작</a><a href="about.html">About · GYCA 소개</a><a href="notice.html">Notice · 공지사항</a><a href="apply.html"><strong>Submit Work · 작품 접수</strong></a>
+  <a href="competitions.html">Competitions · 공모전</a><a href="exhibitions.html">Exhibitions · 전시·공연</a><a href="winners.html">Winners · 수상작</a><a href="about.html">About · SYAP 소개</a><a href="notice.html">Notice · 공지사항</a><a href="apply.html"><strong>Submit Work · 작품 접수</strong></a>
 </nav></div>
 
 <main id="main">
@@ -66,7 +66,7 @@
 </main>
 
 <footer class="footer"><div class="shell"><div class="footer-bar" style="border-top:0;padding-top:0">
-  <span>© 2026 Global Youth Creative Awards. Demo build.</span>
+  <span>© 2026 Saerom Youth Art Prize. Demo build.</span>
   <span class="demo-note">본 사이트는 제안용 데모이며 모든 데이터는 가상입니다.</span>
 </div></div></footer>
 
@@ -76,9 +76,9 @@
 document.addEventListener('DOMContentLoaded', function () {
   var $ = GC.$;
   var id = new URLSearchParams(location.search).get('id') || 'c1';
-  var c = GYCA.compOf(id) || GYCA.COMPETITIONS[0];
-  var cat = GYCA.catOf(c.cat), city = GYCA.cityOf(c.city);
-  document.title = c.title + ' — GYCA (데모)';
+  var c = SYAP.compOf(id) || SYAP.COMPETITIONS[0];
+  var cat = SYAP.catOf(c.cat), city = SYAP.cityOf(c.city);
+  document.title = c.title + ' — SYAP (데모)';
   $('#crumb-name').textContent = c.title;
   $('#c-city').textContent = city.en + ', ' + city.country + ' · ' + cat.en;
   $('#c-city').style.color = 'var(--gold-lt)';
@@ -90,7 +90,7 @@ document.addEventListener('DOMContentLoaded', function () {
     '<span class="cat-chip" style="background:' + cat.soft + ';color:' + cat.base + '">' + cat.en + '</span>';
 
   // ── 요강 12 섹션 ──
-  var judges = c.judges.map(GYCA.judgeOf);
+  var judges = c.judges.map(SYAP.judgeOf);
   var sections = [
     { no: '01', id: 's-overview', title: 'Overview', ko: '개요', html: '<p>' + c.title + ' invites young creators aged ' + c.ageMin + '–' + c.ageMax + ' worldwide. Hosted in partnership with ' + city.en + '. ' + city.program + '.</p>' },
     { no: '02', id: 's-theme', title: 'Theme', ko: '주제', html: '<p style="font-size:19px;line-height:1.6"><b>' + c.theme + '</b></p>' },
@@ -129,7 +129,7 @@ document.addEventListener('DOMContentLoaded', function () {
   // countdown 재초기화 (동적 삽입분)
   if (c.status === 'open') {
     var box = $('[data-countdown]', $('#c-cta-state'));
-    var target = new Date(GYCA.DEADLINE.iso).getTime();
+    var target = new Date(SYAP.DEADLINE.iso).getTime();
     function upd() {
       var diff = Math.max(0, target - Date.now());
       var d = Math.floor(diff / 86400000), h = Math.floor(diff % 86400000 / 3600000), m = Math.floor(diff % 3600000 / 60000), s = Math.floor(diff % 60000 / 1000);
@@ -160,7 +160,7 @@ document.addEventListener('DOMContentLoaded', function () {
   function rubricHtml() {
     return '<p style="margin-bottom:12px">Every entry is scored on five published criteria:</p>' +
       '<div class="tbl-scroll"><table class="tbl"><caption>Scoring rubric (published)</caption><thead><tr><th>Criterion</th><th>Weight</th></tr></thead><tbody>' +
-      GYCA.RUBRIC.map(function (r) { return '<tr><td>' + r.label + '</td><td class="num">' + r.weight + '%</td></tr>'; }).join('') +
+      SYAP.RUBRIC.map(function (r) { return '<tr><td>' + r.label + '</td><td class="num">' + r.weight + '%</td></tr>'; }).join('') +
       '</tbody></table></div>';
   }
   function judgesHtml(js) {
@@ -186,8 +186,8 @@ document.addEventListener('DOMContentLoaded', function () {
   }
   function awardsHtml(c) {
     return '<p style="margin-bottom:12px"><b>' + c.prize + '</b></p>' +
-      '<div style="display:flex;flex-wrap:wrap;gap:8px">' + Object.keys(GYCA.GRADES).map(function (k) {
-        var g = GYCA.GRADES[k];
+      '<div style="display:flex;flex-wrap:wrap;gap:8px">' + Object.keys(SYAP.GRADES).map(function (k) {
+        var g = SYAP.GRADES[k];
         return '<span class="grade-badge" style="background:' + g.bg + ';color:' + g.ink + '">' + g.en + '</span>';
       }).join('') + '</div>' +
       '<p style="margin-top:12px;font-size:14px;color:var(--ink-3)">All winners receive a bilingual (KO/EN) certificate with a verifiable ID.</p>';
@@ -204,7 +204,7 @@ document.addEventListener('DOMContentLoaded', function () {
   function rightsHtml() {
     return '<div style="background:var(--accent-soft);border-radius:12px;padding:20px;margin-bottom:14px">' +
       '<div class="eyebrow" style="color:var(--accent);font-size:11px">Know your rights · 권리 고지</div>' +
-      '<p style="margin-top:8px"><b>Your work is your own.</b> Copyright stays with you. GYCA never claims ownership of your entry.</p>' +
+      '<p style="margin-top:8px"><b>Your work is your own.</b> Copyright stays with you. SYAP never claims ownership of your entry.</p>' +
       '<p style="margin-top:8px"><b>Your entry may be shown publicly.</b> Winning works may appear in the gallery, exhibitions and press — but only for the uses you allow at submission (you choose each one).</p>' +
       '<p style="margin-top:8px;font-size:14px;color:var(--ink-2)">Sending entries to overseas jurors and host partners is a cross-border transfer of personal data — you consent to it separately during registration.</p>' +
       '</div>' +

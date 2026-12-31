@@ -18,7 +18,7 @@
     {
       id: 'bori', name: '보리', en: 'Bori', species: 'dog', breed: '진도 믹스', sex: 'M', birth: '2022-04', weight: 14.2,
       neutered: true, vaccinated: true, tested: '심장사상충 음성 · 종합 혈액검사 정상',
-      rescueDate: '2025-03-12', rescuePlace: '충북 음성 개농장', project: '음성 개농장 구조 2025', center: '용인 보호센터',
+      rescueDate: '2025-03-12', rescuePlace: '충북 음성 개농장', project: '음성 개농장 구조 2025', center: '홈워드 보호센터',
       care: 'live', adopt: 'open', pub: 'public', foster: 'none',
       with: { kids: 'ok-older', dogs: 'ok', cats: 'unknown' },
       tags: ['사람 좋아함', '산책 배우는 중', '조용함'],
@@ -35,13 +35,13 @@
     {
       id: 'haneul', name: '하늘', en: 'Haneul', species: 'dog', breed: '믹스 (소형)', sex: 'F', birth: '2024-09', weight: 5.8,
       neutered: true, vaccinated: true, tested: '심장사상충 음성',
-      rescueDate: '2025-08-02', rescuePlace: '경기 용인 처인구 (유기)', project: '', center: '용인 보호센터',
+      rescueDate: '2025-08-02', rescuePlace: '샘플시 예시구 (유기)', project: '', center: '홈워드 보호센터',
       care: 'live', adopt: 'open', pub: 'public', foster: 'wanted',
       with: { kids: 'ok', dogs: 'ok', cats: 'ok' },
       tags: ['활발', '애교 많음', '배변 훈련 완료'],
       caution: '에너지가 많아 하루 2회 산책이 필요합니다.',
       health: '건강합니다. 구조 당시 영양 상태가 좋지 않았으나 회복했습니다.',
-      story: '비 오는 밤, 처인구의 한 버스 정류장 아래에서 떨고 있던 아이를 시민이 제보해 주셨어요. 사람을 보면 먼저 다가와 배를 보여 주는 천생 애교쟁이입니다.',
+      story: '비 오는 밤, 예시구의 한 버스 정류장 아래에서 떨고 있던 아이를 시민이 제보해 주셨어요. 사람을 보면 먼저 다가와 배를 보여 주는 천생 애교쟁이입니다.',
       photos: ['haneul-1'], video: '',
       history: [
         { at: '2025-08-02', field: 'care', to: 'live', by: '운영진' },
@@ -53,7 +53,7 @@
     {
       id: 'gamja', name: '감자', en: 'Gamja', species: 'dog', breed: '믹스 (황구)', sex: 'M', birth: '2019-05', weight: 18.0,
       neutered: true, vaccinated: true, tested: '심장사상충 음성 · 슬개골 정상',
-      rescueDate: '2024-11-20', rescuePlace: '경기 안성 번식장', project: '안성 번식장 구조 2024', center: '용인 보호센터',
+      rescueDate: '2024-11-20', rescuePlace: '경기 안성 번식장', project: '안성 번식장 구조 2024', center: '홈워드 보호센터',
       care: 'live', adopt: 'review', pub: 'public', foster: 'none',
       with: { kids: 'ok', dogs: 'ok', cats: 'unknown' },
       tags: ['차분함', '간식 사랑', '사람 손 좋아함'],
@@ -71,7 +71,7 @@
     {
       id: 'dubu', name: '두부', en: 'Dubu', species: 'dog', breed: '푸들 믹스', sex: 'F', birth: '2021-02', weight: 4.1,
       neutered: true, vaccinated: true, tested: '심장사상충 음성',
-      rescueDate: '2025-05-30', rescuePlace: '충남 천안 번식장', project: '천안 번식장 구조 2025', center: '용인 보호센터',
+      rescueDate: '2025-05-30', rescuePlace: '충남 천안 번식장', project: '천안 번식장 구조 2025', center: '홈워드 보호센터',
       care: 'live', adopt: 'done', pub: 'public', foster: 'none', adoptedAt: '2025-09-14',
       with: { kids: 'ok', dogs: 'ok', cats: 'ok' },
       tags: ['온순', '무릎 강아지'],
@@ -91,7 +91,7 @@
     {
       id: 'gureum', name: '구름', en: 'Gureum', species: 'dog', breed: '백구 (믹스)', sex: 'F', birth: '2015-03', weight: 16.0,
       neutered: true, vaccinated: true, tested: '심장 초기 비대 — 약 복용 중',
-      rescueDate: '2025-01-08', rescuePlace: '경기 김포 불법 도살장', project: '김포 도살장 구조 2025', center: '용인 보호센터',
+      rescueDate: '2025-01-08', rescuePlace: '경기 김포 불법 도살장', project: '김포 도살장 구조 2025', center: '홈워드 보호센터',
       care: 'live', adopt: 'open', pub: 'public', foster: 'wanted',
       with: { kids: 'ok-older', dogs: 'ok', cats: 'no' },
       tags: ['노견', '느긋함', '햇볕 좋아함'],
@@ -126,7 +126,7 @@
     {
       id: 'choco', name: '초코', en: 'Choco', species: 'dog', breed: '코카 믹스', sex: 'M', birth: '2020-10', weight: 11.0,
       neutered: true, vaccinated: true, tested: '심장사상충 음성',
-      rescueDate: '2025-02-14', rescuePlace: '서울 (학대 신고 현장)', project: '', center: '용인 보호센터',
+      rescueDate: '2025-02-14', rescuePlace: '서울 (학대 신고 현장)', project: '', center: '홈워드 보호센터',
       care: 'live', adopt: 'open', pub: 'public', foster: 'none',
       with: { kids: 'no', dogs: 'ok', cats: 'unknown' },
       tags: ['회복 중', '조용한 집 추천', '산책 좋아함'],
@@ -143,7 +143,7 @@
     {
       id: 'nabi', name: '나비', en: 'Nabi', species: 'cat', breed: '코리안숏헤어 (치즈)', sex: 'F', birth: '2023-04', weight: 3.6,
       neutered: true, vaccinated: true, tested: '범백·백혈병 음성',
-      rescueDate: '2025-07-21', rescuePlace: '경기 평택 공장 지역', project: '', center: '용인 보호센터 (고양이동)',
+      rescueDate: '2025-07-21', rescuePlace: '경기 평택 공장 지역', project: '', center: '홈워드 보호센터 (고양이동)',
       care: 'live', adopt: 'open', pub: 'public', foster: 'wanted',
       with: { kids: 'ok', dogs: 'unknown', cats: 'ok' },
       tags: ['개냥이', '그루밍 부지런', '다묘 가정 OK'],
@@ -161,7 +161,7 @@
     {
       id: 'meokmul', name: '먹물', en: 'Meokmul', species: 'cat', breed: '코리안숏헤어 (턱시도)', sex: 'M', birth: '2022-08', weight: 4.4,
       neutered: true, vaccinated: true, tested: '범백·백혈병 음성',
-      rescueDate: '2025-04-03', rescuePlace: '서울 재개발 구역', project: '재개발 구역 길고양이 구조', center: '용인 보호센터 (고양이동)',
+      rescueDate: '2025-04-03', rescuePlace: '서울 재개발 구역', project: '재개발 구역 길고양이 구조', center: '홈워드 보호센터 (고양이동)',
       care: 'live', adopt: 'done', pub: 'public', foster: 'none', adoptedAt: '2025-08-30',
       with: { kids: 'ok', dogs: 'no', cats: 'ok' },
       tags: ['점잖음', '창밖 구경'],
@@ -181,7 +181,7 @@
     {
       id: 'baekseol', name: '백설', en: 'Baekseol', species: 'cat', breed: '믹스 (흰 고양이)', sex: 'F', birth: '2014-06', weight: 3.1,
       neutered: true, vaccinated: true, tested: '신장 수치 경계 — 처방식 급여',
-      rescueDate: '2025-06-11', rescuePlace: '경기 성남 (호더 가정)', project: '성남 호더 가정 구조 2025', center: '용인 보호센터 (고양이동)',
+      rescueDate: '2025-06-11', rescuePlace: '경기 성남 (호더 가정)', project: '성남 호더 가정 구조 2025', center: '홈워드 보호센터 (고양이동)',
       care: 'live', adopt: 'open', pub: 'public', foster: 'wanted',
       with: { kids: 'ok-older', dogs: 'no', cats: 'ok' },
       tags: ['노묘', '조용함', '처방식'],
@@ -198,7 +198,7 @@
     {
       id: 'danggeun', name: '당근', en: 'Danggeun', species: 'rabbit', breed: '믹스 토끼', sex: 'F', birth: '2024-03', weight: 1.9,
       neutered: true, vaccinated: false, tested: '건강검진 정상 (토끼는 국내 정기 접종 없음)',
-      rescueDate: '2025-08-19', rescuePlace: '경기 수원 공원 (유기)', project: '', center: '용인 보호센터 (소동물)',
+      rescueDate: '2025-08-19', rescuePlace: '경기 수원 공원 (유기)', project: '', center: '홈워드 보호센터 (소동물)',
       care: 'live', adopt: 'open', pub: 'public', foster: 'none',
       with: { kids: 'ok-older', dogs: 'no', cats: 'no' },
       tags: ['건초 잘 먹음', '배변 훈련 완료'],
@@ -233,7 +233,7 @@
       /* 사망 — RFP: 보호 상태 '사망'은 관리자만 열람. 공개 사이트에는 어떤 경로로도 노출되지 않는다. */
       id: 'hodu', name: '호두', en: 'Hodu', species: 'dog', breed: '믹스', sex: 'M', birth: '2012-01', weight: 9.0,
       neutered: true, vaccinated: true, tested: '',
-      rescueDate: '2025-02-20', rescuePlace: '경기 광주 (방치)', project: '', center: '용인 보호센터',
+      rescueDate: '2025-02-20', rescuePlace: '경기 광주 (방치)', project: '', center: '홈워드 보호센터',
       care: 'passed', passedAt: '2025-04-18', adopt: 'open', pub: 'hidden', foster: 'none',
       with: { kids: 'unknown', dogs: 'unknown', cats: 'unknown' },
       tags: [], caution: '', health: '구조 당시 종양이 발견되어 치료 중 무지개다리를 건넜습니다.',
@@ -250,7 +250,7 @@
       /* 임시저장 — 등록 중인 개체. 공개 사이트 미노출 */
       id: 'new-1009', name: '(이름 미정)', en: '', species: 'dog', breed: '믹스', sex: 'F', birth: '2024-10', weight: 7.2,
       neutered: false, vaccinated: false, tested: '검사 예정',
-      rescueDate: '2026-10-09', rescuePlace: '경기 용인 처인구 (방치 신고)', project: '', center: '용인 보호센터',
+      rescueDate: '2026-10-09', rescuePlace: '샘플시 예시구 (방치 신고)', project: '', center: '홈워드 보호센터',
       care: 'live', adopt: 'open', pub: 'draft', foster: 'none',
       with: { kids: 'unknown', dogs: 'unknown', cats: 'unknown' },
       tags: [], caution: '', health: '', story: '',
@@ -272,7 +272,7 @@
       body: ['학대 사건 구조 기록은 수사와 재판의 증거가 됩니다. 공개 시점을 단체가 통제하지 못하면 피해 동물과 신고자가 위험해질 수 있어요.', '그래서 홈워드의 비공개 글은 링크를 알아도 열리지 않습니다. 운영진이 로그인한 상태에서만 볼 수 있어요.'], animals: ['choco'] },
     { id: 'p4', cat: 'notice', title: '10월 센터 봉사 일정 및 신청 안내', date: '2026-09-30', pub: 'public', hero: '',
       summary: '10월 매주 토·일 오전 봉사자를 모집합니다. 처음 오시는 분은 오리엔테이션(30분)을 함께 들어요.',
-      body: ['일정: 10월 매주 토·일 09:30~12:30', '장소: 용인 보호센터', '준비물: 긴 바지, 운동화, 개인 물병', '신청: 봉사 페이지의 신청 폼으로 접수하시면 담당자가 확인 후 연락드립니다.'], animals: [] },
+      body: ['일정: 10월 매주 토·일 09:30~12:30', '장소: 홈워드 보호센터', '준비물: 긴 바지, 운동화, 개인 물병', '신청: 봉사 페이지의 신청 폼으로 접수하시면 담당자가 확인 후 연락드립니다.'], animals: [] },
     { id: 'p5', cat: 'press', title: '[인터뷰] "구조는 시작일 뿐, 입양까지 책임집니다"', date: '2026-08-21', pub: 'public', hero: '',
       summary: '지역 매체 인터뷰 — 홈워드의 구조·치료·입양 전 과정과 임시보호 제도를 소개했습니다.',
       body: ['기사 전문은 매체 사이트에서 보실 수 있습니다.'], animals: [] },
@@ -301,10 +301,10 @@
   ];
 
   const PROGRAMS = [
-    { id: 'center', title: '센터 봉사', when: '매주 토·일 09:30~12:30', where: '용인 보호센터', desc: '산책, 청소, 급식, 사회화 놀이. 처음 오시면 30분 오리엔테이션을 함께 들어요.', img: 'vol-center' },
+    { id: 'center', title: '센터 봉사', when: '매주 토·일 09:30~12:30', where: '홈워드 보호센터', desc: '산책, 청소, 급식, 사회화 놀이. 처음 오시면 30분 오리엔테이션을 함께 들어요.', img: 'vol-center' },
     { id: 'flight', title: '해외 이동봉사', when: '월 2~4회 (항공편에 따라)', where: '인천공항 → 토론토·뉴욕·밴쿠버', desc: '해외 입양이 확정된 아이와 같은 비행기를 타 주시면 됩니다. 공항에서 전달까지 담당자가 동행해요.', img: 'vol-flight' },
     { id: 'talent', title: '재능기부', when: '상시', where: '온라인', desc: '사진·영상 촬영, 번역, 디자인, 수의 상담. 한 달에 한 번이라도 괜찮아요.', img: 'vol-talent' },
-    { id: 'actor', title: '액터 (캠페인 활동가)', when: '캠페인마다', where: '전국', desc: '개농장 폐쇄, 번식장 규제 캠페인에 목소리를 보태 주세요. 서명·거리 캠페인·SNS 확산.', img: 'vol-actor' }
+    { id: 'actor', title: '캠페인 활동가', when: '캠페인마다', where: '전국', desc: '개농장 폐쇄, 번식장 규제 캠페인에 목소리를 보태 주세요. 서명·거리 캠페인·SNS 확산.', img: 'vol-actor' }
   ];
 
   const DONATE = {
@@ -316,7 +316,7 @@
 
   const HISTORY = [
     { y: '2017', t: '구조 활동 시작 · 첫 구조 (경기 광주 개농장 11마리)' },
-    { y: '2019', t: '비영리 단체 등록 · 용인 보호센터 개소' },
+    { y: '2019', t: '비영리 단체 등록 · 홈워드 보호센터 개소' },
     { y: '2021', t: '해외 입양 프로그램 시작 (토론토·뉴욕) · 누적 입양 500' },
     { y: '2023', t: '고양이동·소동물동 신설 · 누적 구조 1,000' },
     { y: '2025', t: '도살장·번식장 구조 12회 · 누적 입양 1,500' },
@@ -337,8 +337,8 @@
       fields: { '프로그램': '센터 봉사', '희망일': '2026-10-18 (토) 오전', '인원': '2명', '첫 참여': '예' } },
     { id: 'i4', type: 'inquiry', animal: '', name: '최○○', phone: '', email: 'c***@example.com', at: '2026-10-10 16:12', state: 'new', assignee: '', memo: '기부금 영수증 발급 문의', keep: '2027-10-10',
       fields: { '내용': '작년 정기후원분 기부금 영수증을 다시 받을 수 있을까요?' } },
-    { id: 'i5', type: 'report', animal: '', name: '익명', phone: '', email: '', at: '2026-10-11 08:03', state: 'new', assignee: '', memo: '처인구 방치 신고 — 사진 3장 첨부', keep: '2027-10-11',
-      fields: { '위치': '용인 처인구 ○○리', '상황': '마당에 묶인 개, 물그릇 비어 있음 3일째', '첨부': '사진 3장' } },
+    { id: 'i5', type: 'report', animal: '', name: '익명', phone: '', email: '', at: '2026-10-11 08:03', state: 'new', assignee: '', memo: '예시구 방치 신고 — 사진 3장 첨부', keep: '2027-10-11',
+      fields: { '위치': '샘플시 ○○리', '상황': '마당에 묶인 개, 물그릇 비어 있음 3일째', '첨부': '사진 3장' } },
     { id: 'i6', type: 'adopt', animal: 'haneul', name: '정○○', phone: '010-****-2200', email: 'j***@example.com', at: '2026-09-29 11:30', state: 'replied', assignee: 'u3', memo: '가족 구성원 반대로 보류', keep: '2027-09-29',
       fields: { '가족 구성': '성인 3', '주거': '단독주택' } },
     { id: 'i7', type: 'volunteer', animal: '', name: '한○○', phone: '010-****-9012', email: 'h***@example.com', at: '2026-10-08 13:15', state: 'checked', assignee: 'u2', memo: '11월 토론토행 이동봉사 가능', keep: '2027-10-08',
@@ -364,23 +364,23 @@
   /* 구 사이트(카페24 커스텀 PHP)의 주소 체계 — 메뉴는 경로형, 상세는 쿼리스트링형(board_id + idx).
      일반 리디렉션 표는 쿼리스트링을 소스로 못 쓰므로, 요청을 정규화(board_id·idx 추출)해 매핑하는 엔진이 필요하다. */
   const REDIRECTS = [
-    { from: '/default/index.php', to: '/', hits: 1820 },
-    { from: '/default/weact.php', to: '/about', hits: 240 },
-    { from: '/default/adopt/dogs.php', to: '/adopt', hits: 3115 },
-    { from: '/default/donate.php', to: '/donate', hits: 1402 },
-    { from: '/default/act.php', to: '/volunteer', hits: 310 },
-    { from: '/default/board/thehome.php', to: '/news/stories', hits: 976 },
-    { from: '/default/board/contact.php', to: '/news#contact', hits: 215 },
-    { from: '/base_1/index.php', to: '/?lang=en', hits: 64 },
-    { from: '/base_1/*', to: '/?lang=en', hits: 31 }
+    { from: '/old/index.html', to: '/', hits: 1820 },
+    { from: '/old/about.html', to: '/about', hits: 240 },
+    { from: '/old/animals.html', to: '/adopt', hits: 3115 },
+    { from: '/old/give.html', to: '/donate', hits: 1402 },
+    { from: '/old/join.html', to: '/volunteer', hits: 310 },
+    { from: '/old/stories.html', to: '/news/stories', hits: 976 },
+    { from: '/old/contact.html', to: '/news#contact', hits: 215 },
+    { from: '/old-en/index.html', to: '/?lang=en', hits: 64 },
+    { from: '/old-en/*', to: '/?lang=en', hits: 31 }
   ];
   /* 게시판 번호 → 새 섹션. 상세는 idx로 개별 매핑(개체는 번호 → 이름 슬러그) */
   const BOARDS = {
-    '11': { name: '입양 개체', to: '/adopt/{slug}', idx: { '766': 'bori', '770': 'haneul', '741': 'gamja', '752': 'dubu', '712': 'gureum' } },
-    '18': { name: '우리 집 이야기(입양 후기)', to: '/news/stories/{idx}', idx: {} },
-    '12': { name: '언론 보도', to: '/news/press/{idx}', idx: {} },
-    '15': { name: '기부내역', to: '/news/report/{idx}', idx: {} },
-    '13': { name: '공지', to: '/news/notice/{idx}', idx: {} }
+    '1': { name: '입양 개체', to: '/adopt/{slug}', idx: { '101': 'bori', '102': 'haneul', '103': 'gamja', '104': 'dubu', '105': 'gureum' } },
+    '2': { name: '입양 후기', to: '/news/stories/{idx}', idx: {} },
+    '3': { name: '언론 보도', to: '/news/press/{idx}', idx: {} },
+    '4': { name: '기부내역', to: '/news/report/{idx}', idx: {} },
+    '5': { name: '공지', to: '/news/notice/{idx}', idx: {} }
   };
 
   /* ── 이미지 업로드 기준 · 트래픽 ── */

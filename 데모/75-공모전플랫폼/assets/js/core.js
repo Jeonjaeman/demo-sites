@@ -1,4 +1,4 @@
-/* GYCA 공통 동작 — 리빌·카운트업·토스트·드로어·헤더·카운트다운·i18n토글·모달 */
+/* SYAP 공통 동작 — 리빌·카운트업·토스트·드로어·헤더·카운트다운·i18n토글·모달 */
 (function () {
   'use strict';
   var $ = function (s, e) { return (e || document).querySelector(s); };
@@ -107,7 +107,7 @@
   }
 
   /* i18n 토글 (데모: 라벨 전환) */
-  var LANG_KEY = 'gyca:lang';
+  var LANG_KEY = 'syap:lang';
   function initLang() {
     var lang = 'en';
     try { lang = localStorage.getItem(LANG_KEY) || 'en'; } catch (e) { }
@@ -124,8 +124,8 @@
 
   /* 마감 카운트다운 */
   function initCountdown() {
-    var boxes = $$('[data-countdown]'); if (!boxes.length || !window.GYCA) return;
-    var target = new Date(GYCA.DEADLINE.iso).getTime();
+    var boxes = $$('[data-countdown]'); if (!boxes.length || !window.SYAP) return;
+    var target = new Date(SYAP.DEADLINE.iso).getTime();
     function upd() {
       var now = Date.now(), diff = Math.max(0, target - now);
       var d = Math.floor(diff / 86400000), h = Math.floor(diff % 86400000 / 3600000), m = Math.floor(diff % 3600000 / 60000), s = Math.floor(diff % 60000 / 1000);
@@ -164,7 +164,7 @@
     });
   }
 
-  var LS = { get: function (k, d) { try { var v = localStorage.getItem('gyca:' + k); return v ? JSON.parse(v) : d; } catch (e) { return d; } }, set: function (k, v) { try { localStorage.setItem('gyca:' + k, JSON.stringify(v)); } catch (e) { } } };
+  var LS = { get: function (k, d) { try { var v = localStorage.getItem('syap:' + k); return v ? JSON.parse(v) : d; } catch (e) { return d; } }, set: function (k, v) { try { localStorage.setItem('syap:' + k, JSON.stringify(v)); } catch (e) { } } };
 
   function modal(title, bodyHtml) {
     var dim = document.createElement('div'); dim.className = 'modal-dim show';

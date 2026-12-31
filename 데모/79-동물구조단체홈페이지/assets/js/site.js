@@ -59,7 +59,7 @@
   }
   function about() {
     const en = isEn();
-    const H = en ? [['2017', 'Rescue work begins · first rescue (11 dogs, Gwangju dog meat farm)'], ['2019', 'Registered non-profit · Yongin shelter opens'], ['2021', 'Overseas adoption program (Toronto · New York) · 500 adoptions'], ['2023', 'Cattery and small-animal wing · 1,000 rescues'], ['2025', '12 slaughterhouse and puppy-mill rescues · 1,500 adoptions'], ['2026', '2,134 rescued · 1,792 adopted · 640 volunteers']] : D.HISTORY.map(h => [h.y, h.t]);
+    const H = en ? [['2017', 'Rescue work begins · first rescue (11 dogs, Gwangju dog meat farm)'], ['2019', 'Registered non-profit · HOMEWARD shelter opens'], ['2021', 'Overseas adoption program (Toronto · New York) · 500 adoptions'], ['2023', 'Cattery and small-animal wing · 1,000 rescues'], ['2025', '12 slaughterhouse and puppy-mill rescues · 1,500 adoptions'], ['2026', '2,134 rescued · 1,792 adopted · 640 volunteers']] : D.HISTORY.map(h => [h.y, h.t]);
     $('#history').innerHTML = H.map(([y, t]) => `<li><b>${y}</b><span>${esc(t)}</span></li>`).join('');
   }
   function initCarousel(track) {

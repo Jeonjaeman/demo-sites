@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%277%27 fill=%27%23100f0d%27/%3E%3Ctext x=%2716%27 y=%2722%27 font-family=%27Georgia%27 font-size=%2714%27 font-weight=%27700%27 fill=%27%23c59d3d%27 text-anchor=%27middle%27%3EG%3C/text%3E%3C/svg%3E">
-<title>Competitions — GYCA (데모)</title>
+<title>Competitions — SYAP (데모)</title>
 <meta name="description" content="분야·도시·상태로 국제 청소년 창작 공모전을 찾아보세요. 데모 — 가상 데이터.">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -16,12 +16,12 @@
 <a class="skip-nav" href="#main">Skip to content</a>
 <header class="header">
   <div class="header-in">
-    <a class="logo" href="index.html" aria-label="GYCA home"><span class="logo-mark" aria-hidden="true">G</span><span class="logo-txt"><strong>GYCA</strong><span>Global Youth Creative Awards</span></span></a>
+    <a class="logo" href="index.html" aria-label="SYAP home"><span class="logo-mark" aria-hidden="true">S</span><span class="logo-txt"><strong>SYAP</strong><span>Saerom Youth Art Prize</span></span></a>
     <nav class="gnb" aria-label="Main menu">
       <a href="competitions.html" aria-current="page" data-en="Competitions" data-ko="공모전">Competitions</a>
       <a href="exhibitions.html" data-en="Exhibitions" data-ko="전시·공연">Exhibitions</a>
       <a href="winners.html" data-en="Winners" data-ko="수상작">Winners</a>
-      <a href="about.html" data-en="About" data-ko="GYCA 소개">About</a>
+      <a href="about.html" data-en="About" data-ko="SYAP 소개">About</a>
       <a href="notice.html" data-en="Notice" data-ko="공지사항">Notice</a>
     </nav>
     <div class="lang" role="group" aria-label="Language"><button type="button" data-lang="en" aria-pressed="true">EN</button><button type="button" data-lang="ko" aria-pressed="false">KO</button></div>
@@ -30,7 +30,7 @@
   </div>
 </header>
 <div class="drawer" aria-label="Mobile menu"><div class="drawer-bg"></div><nav class="drawer-panel"><button class="drawer-close" type="button" aria-label="Close menu">×</button>
-  <a href="competitions.html" aria-current="page">Competitions · 공모전</a><a href="exhibitions.html">Exhibitions · 전시·공연</a><a href="winners.html">Winners · 수상작</a><a href="about.html">About · GYCA 소개</a><a href="notice.html">Notice · 공지사항</a><a href="apply.html"><strong>Submit Work · 작품 접수</strong></a>
+  <a href="competitions.html" aria-current="page">Competitions · 공모전</a><a href="exhibitions.html">Exhibitions · 전시·공연</a><a href="winners.html">Winners · 수상작</a><a href="about.html">About · SYAP 소개</a><a href="notice.html">Notice · 공지사항</a><a href="apply.html"><strong>Submit Work · 작품 접수</strong></a>
 </nav></div>
 
 <main id="main">
@@ -70,7 +70,7 @@
 </main>
 
 <footer class="footer"><div class="shell"><div class="footer-bar" style="border-top:0;padding-top:0">
-  <span>© 2026 Global Youth Creative Awards. Demo build.</span>
+  <span>© 2026 Saerom Youth Art Prize. Demo build.</span>
   <span class="demo-note">본 사이트는 제안용 데모이며 모든 데이터는 가상입니다.</span>
 </div></div></footer>
 
@@ -84,7 +84,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
   // 부문 필터 칩 생성
   var cf = $('#cat-filter');
-  GYCA.CATEGORIES.forEach(function (c) {
+  SYAP.CATEGORIES.forEach(function (c) {
     var b = document.createElement('button');
     b.className = 'filter-chip'; b.dataset.cat = c.key; b.textContent = c.en;
     b.setAttribute('aria-pressed', String(state.cat === c.key));
@@ -92,7 +92,7 @@ document.addEventListener('DOMContentLoaded', function () {
   });
   // 도시 필터 칩 생성 (공모전이 열리는 도시만)
   var cityf = $('#city-filter');
-  var usedCities = GYCA.CITIES.filter(function (city) { return GYCA.COMPETITIONS.some(function (c) { return c.city === city.key; }); });
+  var usedCities = SYAP.CITIES.filter(function (city) { return SYAP.COMPETITIONS.some(function (c) { return c.city === city.key; }); });
   usedCities.forEach(function (city) {
     var b = document.createElement('button');
     b.className = 'filter-chip'; b.dataset.city = city.key; b.textContent = city.en;
@@ -106,7 +106,7 @@ document.addEventListener('DOMContentLoaded', function () {
   }
   function cta(s) { return s === 'open' ? 'Submit Work' : s === 'judging' ? 'Track Entry' : s === 'upcoming' ? 'View Schedule' : s === 'results' ? 'See Results' : 'View'; }
   function card(c) {
-    var cat = GYCA.catOf(c.cat), city = GYCA.cityOf(c.city);
+    var cat = SYAP.catOf(c.cat), city = SYAP.cityOf(c.city);
     return '<a class="comp-card" href="competition.html?id=' + c.id + '">' +
       '<div class="cc-img"><img src="assets/img/' + cat.img + '" alt="' + cat.ko + '"><div class="cc-badges">' + statusBadge(c.status) +
       '<span class="cat-chip" style="background:' + cat.soft + ';color:' + cat.base + '">' + cat.en + '</span></div></div>' +
@@ -116,7 +116,7 @@ document.addEventListener('DOMContentLoaded', function () {
       '<span class="btn btn-dark btn-sm">' + cta(c.status) + '</span></div></div></a>';
   }
   function render() {
-    var list = GYCA.COMPETITIONS.filter(function (c) {
+    var list = SYAP.COMPETITIONS.filter(function (c) {
       return (state.cat === 'all' || c.cat === state.cat) && (state.city === 'all' || c.city === state.city) && (state.status === 'all' || c.status === state.status);
     });
     $('#empty').hidden = list.length > 0;

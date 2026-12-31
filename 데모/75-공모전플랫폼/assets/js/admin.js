@@ -1,4 +1,4 @@
-/* GYCA 관리자 콘솔 — 10 뷰 (전부 동작) */
+/* SYAP 관리자 콘솔 — 10 뷰 (전부 동작) */
 (function () {
   'use strict';
   var $ = GC.$, $$ = GC.$$, toast = GC.toast, LS = GC.LS;
@@ -19,10 +19,10 @@
   /* ═══ Dashboard ═══ */
   VIEWS.dash = function () {
     var subs = LS.get('submissions', []);
-    var totalEntries = GYCA.COMPETITIONS.reduce(function (a, c) { return a + c.entriesLast; }, 0);
+    var totalEntries = SYAP.COMPETITIONS.reduce(function (a, c) { return a + c.entriesLast; }, 0);
     var pendingPartners = LS.get('partners', defaultPartners()).filter(function (p) { return p.status === 'pending'; }).length;
-    var openN = GYCA.COMPETITIONS.filter(function (c) { return c.status === 'open'; }).length;
-    var judgingN = GYCA.COMPETITIONS.filter(function (c) { return c.status === 'judging'; }).length;
+    var openN = SYAP.COMPETITIONS.filter(function (c) { return c.status === 'open'; }).length;
+    var judgingN = SYAP.COMPETITIONS.filter(function (c) { return c.status === 'judging'; }).length;
     main.innerHTML = '<h1>Dashboard</h1><p class="admin-sub">Operating overview — today 2026-09-01</p>' +
       '<div class="admin-grid">' +
       kpi(3, openN, 'Open competitions', '') + kpi(3, judgingN, 'In judging', 'var(--warn)') +
@@ -46,7 +46,7 @@
 
   /* ═══ Competitions (복제·CRUD) ═══ */
   VIEWS.comps = function () {
-    var comps = LS.get('comps', GYCA.COMPETITIONS.map(function (c) { return { id: c.id, title: c.title, cat: c.cat, city: c.city, status: c.status, close: c.close }; }));
+    var comps = LS.get('comps', SYAP.COMPETITIONS.map(function (c) { return { id: c.id, title: c.title, cat: c.cat, city: c.city, status: c.status, close: c.close }; }));
     main.innerHTML = '<h1>Competitions</h1><p class="admin-sub">Every competition is data — copy an existing one to launch a new city or field without a developer.</p>' +
       '<div class="acard" style="margin-bottom:20px"><h2>Create by copying · 기존 공모전 복사</h2>' +
       '<div style="display:flex;gap:10px;flex-wrap:wrap;align-items:end">' +
@@ -60,7 +60,7 @@
       var list = LS.get('comps', comps);
       $('#comp-count').textContent = list.length + ' total';
       $('#comp-rows').innerHTML = list.map(function (c, i) {
-        var cat = GYCA.catOf(c.cat), city = GYCA.cityOf(c.city);
+        var cat = SYAP.catOf(c.cat), city = SYAP.cityOf(c.city);
         return '<tr><td style="font-weight:600">' + esc(c.title) + '</td><td>' + (cat ? cat.en : c.cat) + '</td><td>' + (city ? city.en : c.city) + '</td>' +
           '<td><select data-st="' + i + '" style="height:34px;border:1px solid var(--line-2);border-radius:4px;padding:0 6px">' +
           ['upcoming', 'open', 'judging', 'results', 'closed'].map(function (s) { return '<option' + (c.status === s ? ' selected' : '') + '>' + s + '</option>'; }).join('') + '</select></td>' +
@@ -70,7 +70,7 @@
       $$('[data-del]').forEach(function (b) { b.addEventListener('click', function () { var l = LS.get('comps', comps); l.splice(+b.dataset.del, 1); LS.set('comps', l); render(); toast('Deleted'); }); });
     }
     $('#do-copy').addEventListener('click', function () {
-      var src = GYCA.compOf($('#copy-src').value); var title = $('#copy-title').value.trim() || (src.title + ' (copy)');
+      var src = SYAP.compOf($('#copy-src').value); var title = $('#copy-title').value.trim() || (src.title + ' (copy)');
       var l = LS.get('comps', comps);
       l.unshift({ id: 'new' + Date.now(), title: title, cat: src.cat, city: src.city, status: 'upcoming', close: '2026-12-31' });
       LS.set('comps', l); logAdmin('Created competition (copied from ' + src.title + ')'); $('#copy-title').value = '';
@@ -84,7 +84,7 @@
     var rows = [];
     var names = ['Kim H.', 'L. Meyer', 'Park S.', 'A. Bauer', 'Choi J.', 'E. Wilson', 'Jung H.', 'M. Rossi', 'Han S.', 'N. Kranz'];
     for (var i = 0; i < 10; i++) {
-      rows.push({ no: 'GYCA-C1-000' + (481 + i), comp: 'Art for Tomorrow', name: names[i], minor: i % 3 !== 1, consent: i % 4 !== 3, paid: i % 5 === 4 ? 'waiver' : (i % 3 === 1 ? 'self' : 'guardian') });
+      rows.push({ no: 'SYAP-C1-000' + (481 + i), comp: 'Art for Tomorrow', name: names[i], minor: i % 3 !== 1, consent: i % 4 !== 3, paid: i % 5 === 4 ? 'waiver' : (i % 3 === 1 ? 'self' : 'guardian') });
     }
     main.innerHTML = '<h1>Entries · 접수자 관리</h1><p class="admin-sub">Search, filter, edit history and export. Guardian-consent status is tracked per entry.</p>' +
       '<div class="acard"><h2>Entries <button class="btn btn-ghost btn-sm" id="ex-csv" style="margin-left:auto">Export CSV</button></h2>' +
@@ -111,12 +111,12 @@
   /* ═══ Partners (노출 상태 제어 — 의뢰자 2회 요구) ═══ */
   function defaultPartners() {
     return [
-      { name: 'Frankfurt Book Fair Youth Program', comp: 'International Young Authors Award', status: 'confirmed' },
-      { name: 'Spoleto Festival Youth Stage', comp: 'Music & Performance Award', status: 'confirmed' },
-      { name: 'La Nuova Camerata', comp: 'Music & Performance Award', status: 'pending' },
-      { name: 'Metropolitan Youth Art Council', comp: 'Art for Tomorrow Challenge', status: 'confirmed' },
-      { name: 'Green Future Foundation', comp: 'Art for Tomorrow Challenge', status: 'pending' },
-      { name: 'Vienna Media Art Lab', comp: 'Young Innovators Business Challenge', status: 'pending' },
+      { name: 'Sample Youth Publishing Program', comp: 'First Page Writing Prize', status: 'confirmed' },
+      { name: 'Sample Youth Stage', comp: 'Open Stage Prize', status: 'confirmed' },
+      { name: 'Sample Chamber Ensemble', comp: 'Open Stage Prize', status: 'pending' },
+      { name: 'Sample Youth Art Council', comp: 'Next Canvas Prize', status: 'confirmed' },
+      { name: 'Sample Climate Foundation', comp: 'Next Canvas Prize', status: 'pending' },
+      { name: 'Sample Media Art Lab', comp: 'Small Town Ideas Prize', status: 'pending' },
     ];
   }
   VIEWS.partners = function () {
@@ -146,10 +146,10 @@
     main.innerHTML = '<h1>Judging &amp; Assignment</h1><p class="admin-sub">Register jurors, assign works automatically or by hand, and watch progress. Names stay hidden from jurors.</p>' +
       '<div class="admin-grid">' +
       '<div class="acard span-7"><h2>Jurors</h2><div class="tbl-scroll"><table class="tbl admin-tbl"><thead><tr><th>Juror</th><th>Field</th><th>Assigned</th><th>Progress</th></tr></thead><tbody>' +
-      GYCA.JUDGES.map(function (j, i) { var n = [8, 12, 6, 10, 5][i]; var done = [8, 7, 6, 3, 5][i]; return '<tr><td><b>' + j.name + '</b><div style="font-size:12px;color:var(--ink-3)">' + j.org + '</div></td><td>' + j.field + '</td><td class="num">' + n + '</td><td><div class="prog-track" style="width:100px"><div class="prog-fill" style="width:' + (done / n * 100) + '%;transition:none"></div></div><span style="font-size:12px;color:var(--ink-3)">' + done + '/' + n + '</span></td></tr>'; }).join('') +
+      SYAP.JUDGES.map(function (j, i) { var n = [8, 12, 6, 10, 5][i]; var done = [8, 7, 6, 3, 5][i]; return '<tr><td><b>' + j.name + '</b><div style="font-size:12px;color:var(--ink-3)">' + j.org + '</div></td><td>' + j.field + '</td><td class="num">' + n + '</td><td><div class="prog-track" style="width:100px"><div class="prog-fill" style="width:' + (done / n * 100) + '%;transition:none"></div></div><span style="font-size:12px;color:var(--ink-3)">' + done + '/' + n + '</span></td></tr>'; }).join('') +
       '</tbody></table></div></div>' +
       '<div class="acard span-5"><h2>Auto-assign</h2><p style="font-size:14px;color:var(--ink-2);margin-bottom:14px">Distribute unassigned entries across jurors, avoiding conflicts of interest (same institution / prior mentee) automatically.</p>' +
-      '<div class="field"><label>Competition</label><select id="asg-comp">' + GYCA.COMPETITIONS.filter(function (c) { return c.status === 'judging' || c.status === 'open'; }).map(function (c) { return '<option>' + c.title + '</option>'; }).join('') + '</select></div>' +
+      '<div class="field"><label>Competition</label><select id="asg-comp">' + SYAP.COMPETITIONS.filter(function (c) { return c.status === 'judging' || c.status === 'open'; }).map(function (c) { return '<option>' + c.title + '</option>'; }).join('') + '</select></div>' +
       '<div class="field"><label>Reviews per entry</label><select id="asg-n"><option>2</option><option selected>3</option><option>4</option></select></div>' +
       '<button class="btn btn-gold btn-sm" id="do-assign">Auto-assign</button>' +
       '<div id="asg-out" style="margin-top:14px"></div></div></div>';
@@ -162,7 +162,7 @@
 
   /* ═══ Results (공개 예약) ═══ */
   VIEWS.results = function () {
-    var grades = Object.keys(GYCA.GRADES);
+    var grades = Object.keys(SYAP.GRADES);
     main.innerHTML = '<h1>Results · 결과 발표</h1><p class="admin-sub">Assign grades, schedule the public reveal, and notify participants. Ties and grade quotas are checked before publishing.</p>' +
       '<div class="admin-grid">' +
       '<div class="acard span-7"><h2>Grade assignment — Youth Design Open</h2><div class="tbl-scroll"><table class="tbl admin-tbl"><thead><tr><th>Entry</th><th>Total</th><th>Grade</th></tr></thead><tbody id="grade-rows"></tbody></table></div>' +
@@ -177,8 +177,8 @@
     var assign = LS.get('grade-assign', { '0377': 'grand', '0378': 'gold', '0379': 'gold', '0380': 'silver', '0381': 'bronze', '0382': 'finalist' });
     function render() {
       $('#grade-rows').innerHTML = entries.map(function (e) {
-        return '<tr><td class="num">GYCA-C5-000' + e.no + '</td><td class="num">' + e.total + '</td><td><select data-g="' + e.no + '" style="height:34px;border:1px solid var(--line-2);border-radius:4px;padding:0 6px">' +
-          grades.map(function (g) { return '<option value="' + g + '"' + (assign[e.no] === g ? ' selected' : '') + '>' + GYCA.GRADES[g].en + '</option>'; }).join('') + '</select></td></tr>';
+        return '<tr><td class="num">SYAP-C5-000' + e.no + '</td><td class="num">' + e.total + '</td><td><select data-g="' + e.no + '" style="height:34px;border:1px solid var(--line-2);border-radius:4px;padding:0 6px">' +
+          grades.map(function (g) { return '<option value="' + g + '"' + (assign[e.no] === g ? ' selected' : '') + '>' + SYAP.GRADES[g].en + '</option>'; }).join('') + '</select></td></tr>';
       }).join('');
       $$('[data-g]').forEach(function (sel) { sel.addEventListener('change', function () { assign[sel.dataset.g] = sel.value; LS.set('grade-assign', assign); checkTie(); }); });
       checkTie();
@@ -205,7 +205,7 @@
     main.innerHTML = '<h1>Payments · 결제 관리</h1><p class="admin-sub">All payments, refunds and fee-waivers. Refunds are allowed before judging begins.</p>' +
       '<div class="admin-grid">' + kpi(3, '₩10.2M', 'Collected (this cycle)', '') + kpi(3, '128', 'Paid entries', '') + kpi(3, '14', 'Fee waivers', 'var(--info)') + kpi(3, '3', 'Refunds pending', 'var(--warn)') +
       '<div class="acard span-12"><h2>Fee-waiver requests</h2><div class="tbl-scroll"><table class="tbl admin-tbl"><thead><tr><th>Entry</th><th>Applicant</th><th>Note</th><th></th></tr></thead><tbody id="waiver-rows"></tbody></table></div></div></div>';
-    var waivers = LS.get('waivers', [{ no: 'GYCA-C1-0000485', name: 'Choi J. (13)', note: 'School-forwarded request', ok: null }, { no: 'GYCA-C1-0000490', name: 'Han S. (12)', note: 'No proof required', ok: null }]);
+    var waivers = LS.get('waivers', [{ no: 'SYAP-C1-0000485', name: 'Choi J. (13)', note: 'School-forwarded request', ok: null }, { no: 'SYAP-C1-0000490', name: 'Han S. (12)', note: 'No proof required', ok: null }]);
     function render() {
       $('#waiver-rows').innerHTML = waivers.map(function (w, i) {
         return '<tr><td class="num">' + w.no + '</td><td>' + w.name + '</td><td>' + w.note + '</td><td>' + (w.ok === null ? '<button class="btn btn-gold btn-sm" data-approve="' + i + '">Approve</button>' : '<span class="badge badge-open">Approved</span>') + '</td></tr>';

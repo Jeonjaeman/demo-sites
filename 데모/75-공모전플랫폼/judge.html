@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%277%27 fill=%27%23100f0d%27/%3E%3Ctext x=%2716%27 y=%2722%27 font-family=%27Georgia%27 font-size=%2714%27 font-weight=%27700%27 fill=%27%23c59d3d%27 text-anchor=%27middle%27%3EG%3C/text%3E%3C/svg%3E">
-<title>Juror Portal — GYCA (데모)</title>
+<title>Juror Portal — SYAP (데모)</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -15,7 +15,7 @@
 <a class="skip-nav" href="#main">Skip to content</a>
 <header class="header">
   <div class="header-in">
-    <a class="logo" href="index.html" aria-label="GYCA home"><span class="logo-mark" aria-hidden="true">G</span><span class="logo-txt"><strong>GYCA</strong><span>Juror Portal</span></span></a>
+    <a class="logo" href="index.html" aria-label="SYAP home"><span class="logo-mark" aria-hidden="true">S</span><span class="logo-txt"><strong>SYAP</strong><span>Juror Portal</span></span></a>
     <div style="margin-left:auto;display:flex;gap:12px;align-items:center">
       <span style="font-size:14px;color:var(--ink-2)">Elena Rossi · Juror</span>
       <a class="btn btn-ghost btn-sm" href="mypage.html">Switch role</a>
@@ -55,7 +55,7 @@
 </main>
 
 <footer class="footer"><div class="shell"><div class="footer-bar" style="border-top:0;padding-top:0">
-  <span>© 2026 Global Youth Creative Awards. Juror portal demo.</span>
+  <span>© 2026 Saerom Youth Art Prize. Juror portal demo.</span>
   <span class="demo-note">본 화면은 제안용 데모이며 모든 데이터는 가상입니다.</span>
 </div></div></footer>
 
@@ -70,7 +70,7 @@ document.addEventListener('DOMContentLoaded', function () {
   // 이해충돌: 481은 심사위원의 소속 학생(데모 플래그)
   var ENTRIES = [];
   for (var i = 0; i < 8; i++) {
-    var no = 'GYCA-C1-000' + (481 + i);
+    var no = 'SYAP-C1-000' + (481 + i);
     ENTRIES.push({ no: no, cat: CATS[i], img: IMGS[i], age: ['13–15', '16–18', '19–22'][i % 3], conflict: i === 2 });
   }
 
@@ -83,7 +83,7 @@ document.addEventListener('DOMContentLoaded', function () {
   function renderQueue() {
     $('#queue').innerHTML = ENTRIES.map(function (e) {
       var scored = scores[e.no];
-      var cat = GYCA.catOf(e.cat);
+      var cat = SYAP.catOf(e.cat);
       return '<tr><td class="num">' + e.no + '</td><td><span class="cat-chip" style="background:' + cat.soft + ';color:' + cat.base + ';height:22px;font-size:11px">' + cat.en + '</span></td>' +
         '<td>' + e.age + '</td><td>' + (e.conflict ? '<span class="badge badge-bad">Conflict</span>' : scored ? '<span class="badge badge-open">Scored ' + scored.total + '</span>' : '<span class="badge badge-judging">To do</span>') + '</td>' +
         '<td><button class="btn btn-ghost btn-sm" data-judge="' + e.no + '">' + (scored ? 'Edit' : 'Score') + '</button></td></tr>';
@@ -92,7 +92,7 @@ document.addEventListener('DOMContentLoaded', function () {
   }
   function openJudge(no) {
     var e = ENTRIES.find(function (x) { return x.no === no; });
-    var cat = GYCA.catOf(e.cat);
+    var cat = SYAP.catOf(e.cat);
     if (e.conflict) {
       $('#judge-panel').innerHTML = '<h2>Entry ' + no + '</h2>' +
         '<div style="background:var(--bad-soft);border-radius:12px;padding:20px;margin-top:12px"><b style="color:var(--bad)">Conflict of interest flagged</b>' +
@@ -106,7 +106,7 @@ document.addEventListener('DOMContentLoaded', function () {
       '<h2>Entry ' + no + ' <span class="badge badge-judging" style="margin-left:8px">Blind</span></h2>' +
       '<img src="assets/img/' + e.img + '" alt="Anonymized entry ' + no + '" style="width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px;margin:12px 0">' +
       '<p style="font-size:13px;color:var(--ink-3);margin-bottom:16px">File: <code>' + no + '.jpg</code> · author metadata stripped · ' + cat.en + ' · age band ' + e.age + '</p>' +
-      '<div id="rubric">' + GYCA.RUBRIC.map(function (r) {
+      '<div id="rubric">' + SYAP.RUBRIC.map(function (r) {
         var v = (prev.scores && prev.scores[r.key]) != null ? prev.scores[r.key] : Math.round(r.weight * 0.8);
         return '<div class="rubric-row"><label>' + r.label + ' <span style="color:var(--ink-3);font-weight:400">/' + r.weight + '</span></label>' +
           '<input type="range" min="0" max="' + r.weight + '" value="' + v + '" data-r="' + r.key + '" data-max="' + r.weight + '"><span class="rr-val" data-rv="' + r.key + '">' + v + '</span></div>';
